@@ -108,6 +108,11 @@
 - **基于复制者动力学的策略更新（Replicator-based Policy Updates）** — 根据动作相对当前策略平均收益的优势调整其概率质量。 [Hennes 等 · Neural Replicator Dynamics](https://arxiv.org/abs/1906.00190)
 - **演化优化（Evolutionary Optimization）** — 通过选择、变异或重组逐步改进一组候选解，可用于无需显式梯度的策略搜索。 [OpenAI 技术博客 · 用演化策略搜索 RL 策略](https://openai.com/index/evolution-strategies/)
 
+### 网络深度与对比强化学习
+
+- **网络深度与策略学习（Network Depth and Policy Learning）** — 网络架构会影响策略能学到的行为。Actor 的架构决定策略如何表示从状态和目标到动作的映射，critic 的架构则影响用于更新策略的动作评分。Wang 等在在线目标条件 CRL 中发现，加深网络能提升若干任务的目标到达表现。在 Humanoid U-Maze 的受限目标实验中，更深的网络在训练时未出现的起点与目标组合上表现更好。论文的 1024 层配置用于两个 critic 编码器，actor 使用 512 层。作者在离线 OGBench 初步实验中只发现有限的深度收益。 [Wang 等 · 1000 Layer Networks for Self-Supervised RL: Scaling Depth Can Enable New Goal-Reaching Capabilities](https://arxiv.org/html/2503.14858)
+- **对比强化学习（Contrastive Reinforcement Learning, CRL）** — 给定当前状态和目标，学习选择有助于到达目标的动作。训练 critic 时，将状态–动作对与同一轨迹中后续访问的目标配成正样本，从回放数据的边缘分布抽取目标作为负样本。负样本提供对照，也可能实际可达。对比得分在理想条件下反映折扣未来目标访问分布相对于边缘目标分布的密度比（或其对数，取决于损失和得分定义）。更新 actor 时，固定状态和目标，提高所选动作的 critic 得分。这样，轨迹本身就能提供目标条件策略学习所需的监督信号。 [Eysenbach 等 · Contrastive Learning as Goal-Conditioned Reinforcement Learning](https://proceedings.neurips.cc/paper_files/paper/2022/hash/e7663e974c4ee7a2b475a4775201ce1f-Abstract-Conference.html)
+
 ## 4. 均衡计算与博弈学习
 
 *Equilibrium Computation and Learning in Games*
